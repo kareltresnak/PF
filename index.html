@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060811" />
+    <title>PF 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Jevištní atmosféra a zlatý prach -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <canvas id="dust-canvas" aria-hidden="true"></canvas>
+
+    <!-- 1. Vstupní brána (potvrzení fullscreenu před autopilotem) -->
+    <div id="gate" class="gate">
+        <div class="gate-content">
+            <p class="gate-eyebrow">Novoroční přání</p>
+            <p class="gate-year">2027</p>
+            <div class="gate-divider"><span>◆</span></div>
+            <button id="enter-btn" class="enter-btn" type="button">
+                Otevřít na celou obrazovku
+            </button>
+            <button id="enter-normal-btn" class="enter-skip" type="button">
+                Pokračovat bez celé obrazovky
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Autopilot intro -->
+    <div id="intro" class="intro" aria-hidden="true">
+        <div class="intro-halo"></div>
+        <div class="intro-content">
+            <div class="year-stage">
+                <span class="year year-old">2026</span>
+                <span class="year-sep">✦</span>
+                <span class="year year-new">2027</span>
+            </div>
+            <div class="intro-line"></div>
+            <p class="intro-sub">Šťastný nový rok</p>
+        </div>
+    </div>
+
+    <!-- 3. Otevřená 3D kniha -->
+    <div class="stage-wrapper">
+        <div class="book-scene">
+            <main id="book" class="book" aria-live="polite">
+                <!-- Pevné desky vykukující pod listy (3D efekt) -->
+                <div class="book-cover" aria-hidden="true"></div>
+                <!-- Dynamický odlesk světla -->
+                <div class="spotlight" aria-hidden="true"></div>
+
+                <!-- Rohové ornamenty -->
+                <svg class="corner corner-tl" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M1 39V12C1 6 6 1 12 1h27M6 39V15c0-5 4-9 9-9h24M1 1h5v5H1z" />
+                </svg>
+                <svg class="corner corner-tr" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M1 39V12C1 6 6 1 12 1h27M6 39V15c0-5 4-9 9-9h24M1 1h5v5H1z" />
+                </svg>
+                <svg class="corner corner-bl" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M1 39V12C1 6 6 1 12 1h27M6 39V15c0-5 4-9 9-9h24M1 1h5v5H1z" />
+                </svg>
+                <svg class="corner corner-br" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M1 39V12C1 6 6 1 12 1h27M6 39V15c0-5 4-9 9-9h24M1 1h5v5H1z" />
+                </svg>
+
+                <!-- LEVÁ STRANA: Titul + Báseň -->
+                <section class="page page-left" aria-label="Báseň">
+                    <header class="page-header">
+                        <p class="eyebrow">PF 2027</p>
+                        <h1>Do nového roku</h1>
+                        <div class="ornament-divider">
+                            <span class="line"></span>
+                            <span class="diamond">◆</span>
+                            <span class="line"></span>
+                        </div>
+                    </header>
+
+                    <div class="poem-block prose-quote">
+                        <blockquote class="quote-text">
+                            <p class="quote-line">
+                                „My, zahradníci, žijeme jaksi do budoucnosti; kvetou-li nám růže,
+                                myslíme na to, že příští rok nám pokvetou ještě líp; a za nějakých
+                                deset let bude z tohohle smrčku strom &minus; jen kdyby už těch deset let
+                                bylo za mnou! Chtěl bych už vidět, jaké budou ty břízky za padesát let.
+                            </p>
+                            <p class="quote-line quote-point">
+                                To pravé, to nejlepší je před námi.<br />
+                                Každý další rok přidá vzrůstu a krásy.<br />
+                                Zaplať Pánbůh, že už zase budeme o rok dál.“
+                            </p>
+                        </blockquote>
+                        <cite class="poem-author">— Karel Čapek, <em>Zahradníkův rok</em></cite>
+                    </div>
+
+                    <footer class="page-footer">
+                        <span class="page-num">I</span>
+                    </footer>
+                </section>
+
+                <!-- STŘEDOVÁ VAZBA -->
+                <div class="book-spine" aria-hidden="true"></div>
+
+                <!-- PRAVÁ STRANA: Osobní vzkaz -->
+                <section class="page page-right" aria-label="Osobní vzkaz">
+                    <div class="ornament-divider page-right-ornament" aria-hidden="true">
+                        <span class="line"></span>
+                        <span class="diamond">◆</span>
+                        <span class="line"></span>
+                    </div>
+
+                    <div class="message-scroll">
+                        <div class="message-inner">
+                            <div id="personal-message" class="personal-message"></div>
+                            <p id="signoff" class="signoff"></p>
+                            <div class="ornament-divider page-right-ornament page-right-ornament-bottom"
+                                aria-hidden="true">
+                                <span class="line"></span>
+                                <span class="diamond">✦</span>
+                                <span class="line"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="page-footer">
+                        <span class="page-num">II</span>
+                    </footer>
+                </section>
+            </main>
+        </div>
+
+        <!-- Navigace šipkami (pouze na telefonu) -->
+        <nav class="mobile-nav" aria-label="Listování knihou">
+            <button id="prev-page" class="nav-arrow" type="button" aria-label="Předchozí strana">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+            </button>
+            <span id="mobile-page-indicator" class="mobile-indicator">I / II</span>
+            <button id="next-page" class="nav-arrow" type="button" aria-label="Další strana">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M9 18l6-6-6-6" />
+                </svg>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
