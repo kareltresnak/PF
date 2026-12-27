@@ -909,49 +909,51 @@ body.stage-visible .prose-quote .poem-author {
         padding-top: 0.55rem;
     }
 
-    /* Plynulé 3D otočení listu přes hřbet (bezpečné i pro iOS Safari) */
+    /* Plynulé 3D otočení listu přes hřbet (II -> I i I -> II, bezpečné pro Safari) */
     .page-left {
         transition:
-            transform 1.05s cubic-bezier(0.64, 0.05, 0.28, 1),
-            opacity 0.45s ease 0.48s,
-            visibility 0s linear 1.05s;
+            transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.45s ease;
     }
 
     .page-right {
         transition:
-            transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.55s ease,
-            visibility 0s linear 0s;
+            transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.45s ease;
     }
 
+    /* Stav I (zobrazena první stránka) */
     .book:not(.page-flipped) .page-left {
-        transform: rotateY(0deg) translateZ(2px);
+        transform: rotateY(0deg);
         opacity: 1;
-        visibility: visible;
         z-index: 3;
         pointer-events: auto;
+        transition:
+            transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.4s ease 0s;
     }
 
     .book:not(.page-flipped) .page-right {
-        transform: scale(0.975) translateZ(0px);
+        transform: scale(0.97);
         opacity: 0;
-        visibility: hidden;
         z-index: 1;
         pointer-events: none;
     }
 
+    /* Stav II (otočeno na druhou stránku) */
     .book.page-flipped .page-left {
-        transform: rotateY(-102deg) translateZ(0px);
+        transform: rotateY(-95deg);
         opacity: 0;
-        visibility: hidden;
         z-index: 1;
         pointer-events: none;
+        transition:
+            transform 0.9s cubic-bezier(0.64, 0.05, 0.28, 1),
+            opacity 0.4s ease 0.38s;
     }
 
     .book.page-flipped .page-right {
-        transform: scale(1) translateZ(4px);
+        transform: scale(1);
         opacity: 1;
-        visibility: visible;
         z-index: 4;
         pointer-events: auto;
     }
